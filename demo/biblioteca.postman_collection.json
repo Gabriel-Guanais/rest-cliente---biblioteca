@@ -1,16 +1,24 @@
 {
   "info": {
-    "name": "Biblioteca Microsserviços - Demonstração",
+    "_postman_id": "b1b1107e-ca00-4000-8000-000000000001",
+    "name": "Biblioteca Microsservicos - Demonstracao",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "1) Ver catálogo",
+      "name": "1) Ver catalogo",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8081/livros"
-      }
+        "url": {
+          "raw": "http://localhost:8081/livros",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["livros"]
+        }
+      },
+      "response": []
     },
     {
       "name": "2) Cadastrar livro",
@@ -22,15 +30,27 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:8081/livros",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"titulo\": \"Microsserviços Prontos para a Produção\",\n  \"autor\": \"Susan J. Fowler\",\n  \"quantidadeTotal\": 2\n}"
+          "raw": "{\n  \"titulo\": \"Microsservicos Prontos para a Producao\",\n  \"autor\": \"Susan J. Fowler\",\n  \"quantidadeTotal\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/livros",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["livros"]
         }
-      }
+      },
+      "response": []
     },
     {
-      "name": "3) Emprestar Código Limpo (livro 3)",
+      "name": "3) Emprestar Codigo Limpo (livro 3)",
       "request": {
         "method": "POST",
         "header": [
@@ -39,28 +59,60 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:8082/emprestimos",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"Maria Souza\",\n  \"emailLeitor\": \"maria@email.com\"\n}"
+          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"Maria Souza\",\n  \"emailLeitor\": \"maria@email.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/emprestimos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos"]
         }
-      }
+      },
+      "response": []
     },
     {
-      "name": "4) Catálogo diminuiu",
+      "name": "4) Catalogo diminuiu",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8081/livros/3"
-      }
+        "url": {
+          "raw": "http://localhost:8081/livros/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["livros", "3"]
+        }
+      },
+      "response": []
     },
     {
-      "name": "5) Notificação criada",
+      "name": "5) Notificacao criada",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8083/notificacoes?email=maria@email.com"
-      }
+        "url": {
+          "raw": "http://localhost:8083/notificacoes?email=maria@email.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8083",
+          "path": ["notificacoes"],
+          "query": [
+            {
+              "key": "email",
+              "value": "maria@email.com"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "6) Emprestar de novo -> 409",
@@ -72,12 +124,24 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:8082/emprestimos",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"João Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}"
+          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"Joao Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/emprestimos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos"]
         }
-      }
+      },
+      "response": []
     },
     {
       "name": "7) Livro inexistente -> 404",
@@ -89,52 +153,111 @@
             "value": "application/json"
           }
         ],
-        "url": "http://localhost:8082/emprestimos",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"livroId\": 999,\n  \"nomeLeitor\": \"João Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}"
+          "raw": "{\n  \"livroId\": 999,\n  \"nomeLeitor\": \"Joao Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/emprestimos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos"]
         }
-      }
+      },
+      "response": []
     },
     {
-      "name": "8) Empréstimos ativos",
+      "name": "8) Emprestimos ativos",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8082/emprestimos?status=ATIVO"
-      }
+        "url": {
+          "raw": "http://localhost:8082/emprestimos?status=ATIVO",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos"],
+          "query": [
+            {
+              "key": "status",
+              "value": "ATIVO"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
-      "name": "9) Devolver empréstimo 1",
+      "name": "9) Devolver emprestimo 1",
       "request": {
         "method": "PUT",
         "header": [],
-        "url": "http://localhost:8082/emprestimos/1/devolucao"
-      }
+        "url": {
+          "raw": "http://localhost:8082/emprestimos/1/devolucao",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos", "1", "devolucao"]
+        }
+      },
+      "response": []
     },
     {
-      "name": "10) Catálogo voltou",
+      "name": "10) Catalogo voltou",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8081/livros/3"
-      }
+        "url": {
+          "raw": "http://localhost:8081/livros/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["livros", "3"]
+        }
+      },
+      "response": []
     },
     {
-      "name": "11) Notificação de devolução",
+      "name": "11) Notificacao de devolucao",
       "request": {
         "method": "GET",
         "header": [],
-        "url": "http://localhost:8083/notificacoes?email=maria@email.com"
-      }
+        "url": {
+          "raw": "http://localhost:8083/notificacoes?email=maria@email.com",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8083",
+          "path": ["notificacoes"],
+          "query": [
+            {
+              "key": "email",
+              "value": "maria@email.com"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "12) Devolver de novo -> 409",
       "request": {
         "method": "PUT",
         "header": [],
-        "url": "http://localhost:8082/emprestimos/1/devolucao"
-      }
+        "url": {
+          "raw": "http://localhost:8082/emprestimos/1/devolucao",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["emprestimos", "1", "devolucao"]
+        }
+      },
+      "response": []
     }
   ]
 }
