@@ -1,0 +1,54 @@
+### =========================================================
+### ROTEIRO DE DEMONSTRAÇÃO (IntelliJ ou VS Code + extensão "REST Client")
+### Execute na ordem, de cima para baixo.
+### =========================================================
+
+### 1) Ver o catálogo (Código Limpo tem 1 de 1 disponível)
+GET http://localhost:8081/livros
+
+### 2) Cadastrar um livro novo
+POST http://localhost:8081/livros
+Content-Type: application/json
+
+{ "titulo": "Microsserviços Prontos para a Produção", "autor": "Susan J. Fowler", "quantidadeTotal": 2 }
+
+### 3) Emprestar "Código Limpo" (livro 3)
+###    → RestClient: emprestimo-service chama POST /livros/3/retirada no catálogo
+###    → RestClient: emprestimo-service chama POST /notificacoes
+POST http://localhost:8082/emprestimos
+Content-Type: application/json
+
+{ "livroId": 3, "nomeLeitor": "Maria Souza", "emailLeitor": "maria@email.com" }
+
+### 4) Efeito no catálogo: diminuiu (agora 0 de 1)
+GET http://localhost:8081/livros/3
+
+### 5) Efeito nas notificações: aviso criado para a Maria
+GET http://localhost:8083/notificacoes?email=maria@email.com
+
+### 6) Tentar emprestar de novo o mesmo livro → 409 (sem exemplares)
+POST http://localhost:8082/emprestimos
+Content-Type: application/json
+
+{ "livroId": 3, "nomeLeitor": "João Lima", "emailLeitor": "joao@email.com" }
+
+### 7) Livro que não existe → 404 (resposta do catálogo via RestClient)
+POST http://localhost:8082/emprestimos
+Content-Type: application/json
+
+{ "livroId": 999, "nomeLeitor": "João Lima", "emailLeitor": "joao@email.com" }
+
+### 8) Listar empréstimos ativos
+GET http://localhost:8082/emprestimos?status=ATIVO
+
+### 9) Devolver o empréstimo 1
+PUT http://localhost:8082/emprestimos/1/devolucao
+
+### 10) Catálogo voltou para 1 de 1
+GET http://localhost:8081/livros/3
+
+### 11) Notificação de devolução criada
+GET http://localhost:8083/notificacoes?email=maria@email.com
+
+### 12) Devolver de novo → 409 (já devolvido)
+PUT http://localhost:8082/emprestimos/1/devolucao

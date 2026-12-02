@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Biblioteca Microsserviços - Demonstração",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1) Ver catálogo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/livros"
+      }
+    },
+    {
+      "name": "2) Cadastrar livro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/livros",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Microsserviços Prontos para a Produção\",\n  \"autor\": \"Susan J. Fowler\",\n  \"quantidadeTotal\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "3) Emprestar Código Limpo (livro 3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8082/emprestimos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"Maria Souza\",\n  \"emailLeitor\": \"maria@email.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4) Catálogo diminuiu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/livros/3"
+      }
+    },
+    {
+      "name": "5) Notificação criada",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8083/notificacoes?email=maria@email.com"
+      }
+    },
+    {
+      "name": "6) Emprestar de novo -> 409",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8082/emprestimos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"livroId\": 3,\n  \"nomeLeitor\": \"João Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7) Livro inexistente -> 404",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8082/emprestimos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"livroId\": 999,\n  \"nomeLeitor\": \"João Lima\",\n  \"emailLeitor\": \"joao@email.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8) Empréstimos ativos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8082/emprestimos?status=ATIVO"
+      }
+    },
+    {
+      "name": "9) Devolver empréstimo 1",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "http://localhost:8082/emprestimos/1/devolucao"
+      }
+    },
+    {
+      "name": "10) Catálogo voltou",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8081/livros/3"
+      }
+    },
+    {
+      "name": "11) Notificação de devolução",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:8083/notificacoes?email=maria@email.com"
+      }
+    },
+    {
+      "name": "12) Devolver de novo -> 409",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "http://localhost:8082/emprestimos/1/devolucao"
+      }
+    }
+  ]
+}

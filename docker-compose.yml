@@ -1,0 +1,38 @@
+# Sobe TUDO com um comando:   docker compose up --build
+# Para parar:                  docker compose down
+services:
+
+  catalogo-service:
+    build: ./catalogo-service
+    container_name: catalogo-service
+    ports:
+      - "8081:8081"
+    volumes:
+      - catalogo-data:/app/data
+
+  notificacao-service:
+    build: ./notificacao-service
+    container_name: notificacao-service
+    ports:
+      - "8083:8083"
+    volumes:
+      - notificacao-data:/app/data
+
+  emprestimo-service:
+    build: ./emprestimo-service
+    container_name: emprestimo-service
+    ports:
+      - "8082:8082"
+    environment:
+      CATALOGO_URL: http://catalogo-service:8081
+      NOTIFICACAO_URL: http://notificacao-service:8083
+    volumes:
+      - emprestimo-data:/app/data
+    depends_on:
+      - catalogo-service
+      - notificacao-service
+
+volumes:
+  catalogo-data:
+  emprestimo-data:
+  notificacao-data:
