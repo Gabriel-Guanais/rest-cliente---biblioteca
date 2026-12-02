@@ -8,6 +8,15 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 
+/**
+ * API REST de livros (catálogo).
+ *   GET    /livros                 → lista todos os livros
+ *   GET    /livros/{id}            → busca um livro
+ *   POST   /livros                 → cadastra um livro
+ *   PUT    /livros/{id}            → atualiza um livro
+ *   DELETE /livros/{id}            → remove um livro
+ *   POST   /livros/{id}/retirada   → tira 1 exemplar (usado pelo emprestimo-service)
+ *   POST   /livros/{id}/devolucao  → devolve 1 exemplar (usado pelo emprestimo-service)
  */
 @RestController
 @RequestMapping("/livros")
